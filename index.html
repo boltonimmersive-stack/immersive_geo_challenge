@@ -726,6 +726,59 @@ body.team-mode .app,body.team-mode .overlay {display:none}
 }
 @media(prefers-reduced-motion:reduce){.leader-change-banner.is-celebrating{animation:none}}
 
+.final-podium {
+  position:relative;overflow:hidden;overflow-anchor:none;scroll-margin-top:18px;
+  padding:clamp(20px,4vw,48px);border:1px solid #66577a;border-radius:22px;margin:14px 0 24px;
+  background:radial-gradient(ellipse at 50% 0,#68502f55,transparent 65%),linear-gradient(140deg,#212044,#0d2135 75%);
+  box-shadow:0 18px 60px #0003;
+}
+.podium-header {text-align:center;max-width:780px;margin:0 auto 24px}
+.podium-eyebrow {color:#f4ce80;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+#teamView .podium-header h3 {font-size:clamp(1.8rem,4vw,3.2rem);margin:0;line-height:1.15}
+.podium-subtitle {color:#cfdaed;line-height:1.5;margin:12px 0 0}
+.podium-spotlight {font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:750;color:#ffdf96;min-height:1.5em;margin:16px 0 0;overflow-wrap:anywhere}
+.podium-stage {display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,2vw,24px);list-style:none;padding:0;margin:32px 0 0}
+.podium-place {--medal:#d8a57b;--plinth:72px;flex:1;max-width:410px;min-width:0;position:relative;text-align:center}
+.podium-place[data-rank="3"] {order:3}
+.podium-place[data-rank="2"] {order:1;--medal:#c4d2e5;--plinth:112px}
+.podium-place[data-rank="1"] {order:2;--medal:#f5ce72;--plinth:164px}
+.podium-place-label {font-size:1.04rem;font-weight:800;color:var(--medal);margin:0 0 12px}
+.podium-placeholder {display:grid;place-content:center;min-height:190px;color:#9eafc8;border:1px dashed #64738d;border-radius:18px;background:#08142638;padding:20px}
+.podium-placeholder strong {font-size:2.8rem;color:#8091af;font-weight:500}
+.podium-placeholder span {margin-top:10px;font-size:.86rem}
+.podium-award {position:relative;min-height:190px;padding:22px 16px;border:1px solid var(--medal);border-radius:18px;background:linear-gradient(150deg,#ffffff0b,transparent),#102139;box-shadow:0 14px 30px #0004}
+.podium-medallion {display:grid;place-items:center;width:56px;height:56px;margin:-4px auto 14px;border:2px solid var(--medal);border-radius:50%;color:var(--medal);background:#07152b;font-weight:850;font-size:1.7rem;box-shadow:0 0 0 5px #ffffff06}
+.podium-teams {list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.podium-team {min-width:0}
+.podium-team + .podium-team {border-top:1px solid #ffffff20;padding-top:14px}
+.podium-team-name {font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere}
+.podium-team-name::before {content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--team-colour,#61e1cd);margin-right:7px;vertical-align:middle}
+.podium-team-score {display:block;font-size:clamp(1.8rem,3vw,2.7rem);font-weight:850;line-height:1.15;font-variant-numeric:tabular-nums;color:#fff;overflow-wrap:anywhere}
+.podium-score-label {display:block;color:#b9c9e0;font-size:.8rem;margin-top:5px}
+.podium-plinth {display:grid;place-items:center;height:var(--plinth);border-radius:10px 10px 0 0;margin-top:12px;border:1px solid #ffffff12;background:linear-gradient(180deg,#ffffff0d,#ffffff02);font-size:clamp(2rem,5vw,4.4rem);font-weight:850;color:var(--medal);opacity:.3}
+.podium-place.is-revealed .podium-plinth {opacity:1;border-top-color:var(--medal)}
+.podium-place[data-rank="1"].is-revealed .podium-award {background:linear-gradient(145deg,#77602a44,transparent),#17243b;box-shadow:0 0 50px #f5ce7218,0 14px 30px #0004}
+.podium-place.is-entering .podium-award {animation:podium-rise .65s cubic-bezier(.2,.8,.25,1) both}
+.podium-place.is-entering .podium-plinth {animation:podium-plinth .65s ease-out both;transform-origin:bottom}
+.podium-footer {display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.podium-note {text-align:center;color:#b9c9e0;line-height:1.45;margin:18px 0 0;font-size:.9rem}
+#podiumSkip:focus-visible,#podiumScores:focus-visible,#podiumReplay:focus-visible {outline:3px solid #fff;outline-offset:4px}
+@keyframes podium-rise {from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes podium-plinth {from{opacity:.3;transform:scaleY(.7)}to{opacity:1;transform:scaleY(1)}}
+@media(max-width:600px){
+  .final-podium {padding:22px 14px;border-radius:16px}
+  .podium-stage {flex-direction:column;align-items:stretch;gap:18px;margin-top:20px}
+  .podium-place {max-width:none;flex:auto}
+  .podium-place[data-rank] {order:var(--rank)}
+  .podium-place:not(.is-revealed) {display:none}
+  .podium-award {min-height:0;padding:18px}
+  .podium-plinth {height:40px;font-size:1.35rem;margin-top:8px;border-radius:8px}
+  .podium-medallion {width:44px;height:44px;font-size:1.4rem;margin:0 auto 12px}
+  .podium-team-score {font-size:2rem}
+  .podium-team-name {font-size:1.15rem}
+}
+@media(prefers-reduced-motion:reduce){.podium-place.is-entering .podium-award,.podium-place.is-entering .podium-plinth{animation:none}}
+
 body.round-results-open {overflow:hidden}
 .round-score-dialog {
   width:min(1140px,calc(100vw - 32px));max-width:none;
@@ -1735,6 +1788,22 @@ body.round-results-open {overflow:hidden}
           </div>
           <span class="countdown-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
         </div>
+    <section id="finalPodium" class="final-podium" aria-labelledby="podiumTitle" hidden>
+      <header class="podium-header">
+        <p class="podium-eyebrow">Immersive Geo Challenge · Results</p>
+        <h3 id="podiumTitle" tabindex="-1">The final podium</h3>
+        <p id="podiumSubtitle" class="podium-subtitle"></p>
+        <p id="podiumSpotlight" class="podium-spotlight"></p>
+      </header>
+      <ol id="podiumStage" class="podium-stage" aria-label="Final podium places"></ol>
+      <p id="podiumAnnouncement" class="team-card-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="podium-footer">
+        <button id="podiumSkip" class="team-primary" type="button">Show all places</button>
+        <button id="podiumScores" class="team-primary" type="button" hidden>View all scores</button>
+        <button id="podiumReplay" type="button" hidden>Replay podium</button>
+      </div>
+      <p id="podiumNote" class="podium-note"></p>
+    </section>
     <section id="teamCardsPanel" class="team-panel" aria-labelledby="teamCardsHeading" hidden>
       <div class="team-cards-header"><h3 id="teamCardsHeading">Team status</h3><p id="teamCardsSummary"></p></div>
       <div id="leaderChangeBanner" class="leader-change-banner" hidden><strong>New leaders!</strong><span id="leaderChangeNames"></span></div>
@@ -1743,7 +1812,7 @@ body.round-results-open {overflow:hidden}
       <p id="teamCardsAnnouncement" class="team-card-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
     <div id="teamGrid"><div id="sceneSlot" hidden></div><div id="mapSlot"></div></div>
-    <div class="team-panel"><p id="teamStatus" role="status"></p><div id="teamActions">
+    <div id="teamStatusPanel" class="team-panel"><p id="teamStatus" role="status"></p><div id="teamActions">
     <button id="lockPin" class="team-primary" hidden>Lock in guess</button><button id="revealTeams" class="team-primary" hidden>Reveal guesses</button>
     <button id="advanceTeams" class="team-primary" hidden>Next round</button></div>
     </div>
@@ -4082,6 +4151,8 @@ var qrcode = function() {
   const shownRoundResults = new Set();
   let leaderboardRun = null;
   const shownLeaderboardRounds = new Set();
+  let podiumRun = null;
+  const shownFinalPodiums = new Set();
   const remainingSeconds = () => Math.max(0, ((state?.deadline || 0) - Date.now() - clockOffset) / 1000);
   const remaining = () => Math.ceil(remainingSeconds());
   const child = path => api.db.child(room, path);
@@ -4164,6 +4235,7 @@ var qrcode = function() {
     updateRoundCountdown("teamCountdown", 0, ROUND_TIME, { active: false, visible: false });
     countdownRoundKey = undefined;
     closeRoundResults(false);
+    resetFinalPodium();
     resetTeamCards();
     error(host ? "This room has closed. Select Exit team game to return to the menu." :
       "This room has closed. Select Change room to join another game.");
@@ -4409,10 +4481,135 @@ var qrcode = function() {
     });
     return card;
   }
+  const podiumReducedMotion = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  function resetFinalPodium() {
+    const run = podiumRun;podiumRun = null;
+    if (run?.timer) clearTimeout(run.timer);
+    if (run?.frame) cancelAnimationFrame(run.frame);
+    show("finalPodium",false);
+    el("podiumStage").replaceChildren();
+    say("podiumAnnouncement","");
+  }
+  function podiumPlaceLabel(group) {
+    return (group.rows.length>1 ? "Joint " : "")+rankLabel(group.rank)+" place";
+  }
+  function revealPodiumPlace(run,group,animate) {
+    if (podiumRun !== run || group.revealed) return;
+    group.revealed = true;
+    group.node.querySelector(".podium-placeholder").hidden = true;
+    group.node.querySelector(".podium-award").hidden = false;
+    group.node.classList.add("is-revealed");
+    if (animate && !podiumReducedMotion()) group.node.classList.add("is-entering");
+    const label = podiumPlaceLabel(group);
+    say("podiumSpotlight",group.rank === 1 && group.rows.length === 1 ? "Our champions!" : label+"!");
+    say("podiumAnnouncement",label+": "+group.rows.map(row=>row.name+", "+row.total.toLocaleString()+" points").join("; ")+".");
+    el("finalPodium").dataset.revealedRank = String(group.rank);
+  }
+  function finishFinalPodium(run,animateWinner = false) {
+    if (!run || podiumRun !== run || run.complete) return;
+    const restoreFocus = document.activeElement === el("podiumSkip");
+    if (run.timer) clearTimeout(run.timer);run.timer = 0;
+    for (const group of run.groups) revealPodiumPlace(run,group,animateWinner && group.rank === 1);
+    if (!animateWinner) run.groups.forEach(group=>group.node.classList.remove("is-entering"));
+    run.complete = true;
+    el("finalPodium").dataset.stage = "complete";
+    show("podiumSkip",false);show("podiumScores",run.rows.length>0);show("podiumReplay",host && run.rows.length>0);
+    const leaders = run.rows.filter(row=>row.rank === 1);
+    const message = !leaders.length ? "No final scores to show." : leaders[0].total === 0 ? "All teams finished level on 0 points." :
+      (leaders.length>1 ? "Joint winners: " : "Winners: ")+leaders.map(row=>row.name).join(" & ")+" · "+leaders[0].total.toLocaleString()+" points";
+    if (!leaders.length || leaders[0].total === 0) say("podiumSpotlight",message);
+    say("teamStatus",message);
+    say("podiumNote",run.rows.length ? "Final scores are shown below. Thank you for playing!" : "Complete a team game to see its final scores here.");
+    if (!animateWinner) say("podiumAnnouncement",run.groups.slice().reverse().map(group=>
+      podiumPlaceLabel(group)+": "+group.rows.map(row=>row.name+", "+row.total.toLocaleString()+" points").join("; ")+".").join(" ") || message);
+    // Show the complete standings only after the podium has finished its reveal.
+    teamCardSnapshot = "";renderTeamCards();
+    show("teamStatusPanel",true);
+    if (restoreFocus) el(run.rows.length ? "podiumScores" : "podiumTitle").focus({preventScroll:true});
+  }
+  function stepFinalPodium(run) {
+    if (podiumRun !== run || run.complete) return;
+    run.timer = 0;
+    if (document.hidden || podiumReducedMotion()) {finishFinalPodium(run);return;}
+    const next = run.groups.find(group=>!group.revealed);
+    if (!next) {finishFinalPodium(run);return;}
+    revealPodiumPlace(run,next,true);
+    if (next.rank === 1) {finishFinalPodium(run,true);return;}
+    run.timer = setTimeout(()=>stepFinalPodium(run),2400);
+  }
+  function syncFinalPodium(replay = false) {
+    if (state?.phase !== "finished") {if (podiumRun) resetFinalPodium();return;}
+    const rows = leaderboardStandings(state.board);
+    const key = [roomCode || "room",state.roundKey,state.deadline].join(":");
+    const signature = JSON.stringify(rows);
+    if (!replay && podiumRun?.key === key && podiumRun.signature === signature) return;
+    resetFinalPodium();
+    let seen = shownFinalPodiums.has(key);
+    try {seen = seen || !!sessionStorage.getItem("geoFinalPodium:"+key);} catch {}
+    shownFinalPodiums.add(key);
+    try {sessionStorage.setItem("geoFinalPodium:"+key,"shown");} catch {}
+    const run = {key,signature,rows,groups:[],timer:0,frame:0,complete:false};podiumRun = run;
+    show("finalPodium",true);el("finalPodium").dataset.stage = "revealing";delete el("finalPodium").dataset.revealedRank;
+    say("podiumSubtitle",rows.length+" team"+(rows.length===1 ? "" : "s")+" · "+state.count+" rounds completed");
+    say("podiumSpotlight","The results are in…");
+    say("podiumNote","The highest places will be revealed in reverse order.");
+    say("podiumAnnouncement","The final podium. The highest places will be revealed in reverse order.");
+    show("podiumSkip",true);show("podiumScores",false);show("podiumReplay",false);
+    show("teamCardsPanel",false);show("teamStatusPanel",false);say("teamStatus","");
+    for (const rank of [3,2,1]) {
+      const placed = rows.filter(row=>row.rank === rank);
+      if (!placed.length) continue;
+      const node = document.createElement("li");
+      node.className = "podium-place";node.dataset.rank = String(rank);node.value = rank;node.style.setProperty("--rank",rank);
+      const group = {rank,rows:placed,node,revealed:false};run.groups.push(group);
+      node.innerHTML = '<h4 class="podium-place-label"></h4>'+
+        '<div class="podium-placeholder" aria-hidden="true"><strong>?</strong><span>To be revealed</span></div>'+
+        '<div class="podium-award" hidden><div class="podium-medallion" aria-hidden="true"></div><ul class="podium-teams"></ul></div>'+
+        '<div class="podium-plinth" aria-hidden="true"></div>';
+      node.querySelector(".podium-place-label").textContent = podiumPlaceLabel(group);
+      node.querySelector(".podium-medallion").textContent = rank;
+      node.querySelector(".podium-plinth").textContent = rank;
+      const teams = node.querySelector(".podium-teams");
+      for (const row of placed) {
+        const item = document.createElement("li");item.className = "podium-team";item.dataset.teamId = row.id;
+        const colour = state.board[row.id]?.colour;
+        item.style.setProperty("--team-colour",/^#[0-9a-f]{6}$/i.test(colour || "") ? colour : colours[rows.indexOf(row)%colours.length]);
+        item.innerHTML = '<h5 class="podium-team-name"></h5><strong class="podium-team-score"></strong><span class="podium-score-label">final points</span>';
+        item.querySelector(".podium-team-name").textContent = row.name;
+        item.querySelector(".podium-team-score").textContent = row.total.toLocaleString();
+        teams.append(item);
+      }
+      node.addEventListener("animationend",event=>{if (event.animationName === "podium-rise") node.classList.remove("is-entering");});
+      el("podiumStage").append(node);
+    }
+    // Presentation only: totals are read from the published board, never written back.
+    if (!rows.length || (!replay && seen) || document.hidden || podiumReducedMotion()) finishFinalPodium(run);
+    else run.timer = setTimeout(()=>stepFinalPodium(run),900);
+    if (!document.hidden) run.frame = requestAnimationFrame(()=>{
+      if (podiumRun !== run || state?.phase !== "finished") return;
+      run.frame = 0;
+      el("finalPodium").scrollIntoView?.({block:"start",behavior:"auto"});
+      el("podiumTitle").focus({preventScroll:true});
+    });
+  }
+  el("podiumSkip").onclick = () => finishFinalPodium(podiumRun);
+  el("podiumReplay").onclick = () => {if (host) syncFinalPodium(true);};
+  el("podiumScores").onclick = () => {
+    const heading = el("teamCardsHeading");heading.tabIndex = -1;
+    el("teamCardsPanel").scrollIntoView?.({block:"start",behavior:podiumReducedMotion() ? "auto" : "smooth"});
+    heading.focus({preventScroll:true});
+  };
+  document.addEventListener("visibilitychange",() => {if (document.hidden) finishFinalPodium(podiumRun);});
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").addEventListener?.("change",event => {
+    if (event.matches) finishFinalPodium(podiumRun);
+  });
+
+
   function renderTeamCards() {
     const standingsRun = syncLeaderboardModel();
     const play = state?.phase === "open";
     const finished = state?.phase === "finished";
+    if (finished && podiumRun && !podiumRun.complete) {show("teamCardsPanel",false);return;}
     // Live guesses remain on the host. Everyone sees the published results.
     if (!state || state.phase === "lobby" || (play && !host)) {
       if (teamCardNodes.size) resetTeamCards();
@@ -4663,6 +4860,7 @@ var qrcode = function() {
 
   function render() {
     syncRoundResults();
+    syncFinalPodium();
     const lobby = state.phase === "lobby";
     show("teamLobby",lobby); show("teamPlay",!lobby); show("hostInvite",host);
     if (lobby) {
@@ -4673,9 +4871,10 @@ var qrcode = function() {
     const play = state.phase === "open";
     const finished = state.phase === "finished";
     show("teamGrid",!finished); show("sceneSlot",host && !finished);
+    show("teamStatusPanel",!finished || !!podiumRun?.complete);
     el("teamGrid").classList.toggle("host-grid",host);
     prepareMap();
-    say("teamHeading",finished ? "Final leaderboard" : state.difficulty+" · Round "+state.round+" of "+state.count);
+    say("teamHeading",finished ? "Game complete" : state.difficulty+" · Round "+state.round+" of "+state.count);
     if (host && sceneKey !== state.roundKey && !finished) {
       loadPanorama(fullRoom.plan[state.round-1]);
     }
@@ -4694,10 +4893,8 @@ var qrcode = function() {
       pinAt(state.answer,"#172433",state.answer.name);
       map.fitBounds(bounds,{padding:[24,24],maxZoom:6});
     }
-    if (!play) {
-      const rows = rankings(state.board);
-      say("teamStatus",finished ? "Winner"+(rows.filter(r=>r.total===rows[0]?.total).length>1?"s":"")+": "+
-        rows.filter(r=>r.total===rows[0]?.total).map(r=>r.name).join(" & ") : "Correct location: "+state.answer.name+", "+state.answer.country);
+    if (!play && !finished) {
+      say("teamStatus","Correct location: "+state.answer.name+", "+state.answer.country);
     }
     refreshControls();
   }
@@ -4716,7 +4913,7 @@ var qrcode = function() {
     el("beginRounds").disabled = busy || !connected || !Object.keys(fullRoom?.teams || {}).length;
     show("lockPin",!host && play); show("revealTeams",host && play);
     show("advanceTeams",host && state.phase === "reveal");
-    say("advanceTeams",state.round === state.count ? "Final leaderboard" : "Next round");
+    say("advanceTeams",state.round === state.count ? "Reveal final podium" : "Next round");
     el("advanceTeams").disabled = busy || !connected;
     el("lockPin").disabled = sending || !draft || saved?.locked || !sec || !connected;
     renderTeamCards();
