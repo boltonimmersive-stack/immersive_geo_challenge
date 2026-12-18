@@ -1450,152 +1450,6 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
   #challengeEditor .edit-fields,#challengeEditor .edit-options {grid-template-columns:1fr}
   #challengeEditor {padding:.9rem}
 }
-/* A host can change the height of the panorama during play without leaving the room. */
-#teamView #scenePreference {
-  display:flex;align-items:center;gap:.6em;margin:.9em 0;font-weight:700;cursor:pointer
-}
-#teamView #largeScene {
-  display:inline-block;width:1.3em;height:1.3em;min-height:0;flex:none;
-  padding:0;margin:0;accent-color:#61e1cd;cursor:pointer
-}
-.three-walls #teamView #scenePreference {justify-content:center}
-#teamView #toggleSceneSize {display:inline-flex;align-items:center;justify-content:center;gap:.54em}
-#toggleSceneSize svg {width:1.1em;height:1.1em;flex:none}
-#teamView #toggleSceneSize:focus-visible,#sceneScores:focus-visible {outline:3px solid #8ef6e7;outline-offset:2px}
-#sceneScores {display:none}
-
-/* One shallow strip for the clock, team names, live status and points.
-   Keep the viewer on its own row so that no controls obscure the panorama. */
-html #teamView.host-round.score-view {
-  --rail-gap:clamp(8px,1.35dvh,1.2rem);
-  --rail-size:clamp(15px,2.02dvh,24px);
-  display:grid;grid-template-columns:minmax(0,1fr) auto;
-  grid-template-rows:auto auto auto minmax(0,1fr) auto;
-  gap:0;padding:0;margin:0 auto;height:100dvh;min-height:0;max-width:none;
-  background:#0a172c
-}
-#teamView.score-view #teamNetwork {grid-area:1/1/2/-1}
-#teamView.score-view #teamError {grid-area:2/1/3/-1}
-#teamView.score-view :is(#teamNetwork:not(:empty),#teamError) {margin:0;padding:.48em 1em}
-html #teamView.host-round.score-view #teamPlay:not([hidden]) {display:contents}
-html #teamView.host-round.score-view .round-strip {
-  grid-area:3/1/4/-1;min-width:0;display:grid;align-items:center;
-  grid-template-columns:max-content minmax(6.8em,13%) minmax(0,1fr);
-  gap:var(--rail-gap);padding:.42em .8em;
-  font-size:var(--rail-size);background:linear-gradient(105deg,#122942,#0a172c 74%)
-}
-#teamView.score-view .round-strip .team-header {
-  display:grid;align-content:center;gap:.2em;justify-items:start;line-height:1.1
-}
-html #teamView.host-round.score-view #teamHeading {font-size:1em;line-height:1.15;margin:0}
-#teamView.score-view #wallTeamSummary:not(:empty) {display:block;color:#a7dbd8;font-size:.79em;line-height:1.1}
-html #teamView.host-round.score-view #teamCountdown {
-  display:grid;min-width:0;gap:.19em;padding:0 .45em;
-  background:none;border:0;margin:0;align-content:center
-}
-#teamView.score-view .countdown-heading {display:contents}
-#teamView.score-view .countdown-heading > div:first-child {display:none}
-#teamView.score-view .countdown-readout {order:0;justify-self:center;gap:.28em}
-html #teamView.host-round.score-view .round-countdown .countdown-number {
-  font-size:1.66em;line-height:1;min-width:0
-}
-html #teamView.host-round.score-view .countdown-track {height:.34em;width:100%}
-#teamView.score-view .countdown-unit {font-size:.81em}
-#teamView.score-view #sceneScores {
-  display:grid;min-width:0;gap:.4em;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5em),1fr));
-  list-style:none;margin:0;padding:0;max-height:7.5em;overflow:auto;
-  scrollbar-width:thin;scrollbar-color:#9ab8de #0c182c;overscroll-behavior:contain
-}
-#sceneScores li {
-  display:grid;grid-template-columns:minmax(0,1fr) auto;
-  grid-template-rows:auto auto;align-items:center;gap:.12em .5em;
-  min-width:0;padding:.31em .74em .31em .82em;line-height:1.1;
-  background:linear-gradient(110deg,var(--stripe-tint),transparent 78%),#182942;
-  border:1px solid #374c68;border-left:.31em solid var(--stripe);border-radius:.48em
-}
-#sceneScores .scene-name {
-  min-width:0;font-size:1.12em;font-weight:700;line-height:1.16;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-#sceneScores .scene-state {
-  grid-area:2/1;font-size:.81em;font-weight:600;color:#c2d3ef;
-  white-space:nowrap;text-overflow:ellipsis;overflow:hidden
-}
-#sceneScores .scene-points {
-  display:flex;gap:.22em;align-items:baseline;grid-area:1/2/3/3;
-  font-size:1.66em;font-weight:750;line-height:1;font-variant-numeric:tabular-nums
-}
-#sceneScores .scene-points small {font-size:.49em;font-weight:500;color:#c2d3ef}
-#sceneScores li.is-locked {background:linear-gradient(100deg,#103e42,#123045);border-color:#42847e;border-left-color:var(--stripe)}
-#sceneScores .is-locked .scene-state {color:#8df8cc}
-#sceneScores .expired .scene-state {color:#ffcf98}
-#teamView.score-view #teamGrid.host-grid {
-  grid-area:4/1/5/-1;width:100%;height:100%;min-height:0;min-width:0;margin:0;gap:0
-}
-#teamView.score-view #teamGrid .viewer-shell,
-#teamView.score-view #teamGrid .map-shell {border:0;border-radius:0;height:100%;min-height:0}
-#teamView.score-view > .team-header h1 {display:none}
-#teamView.score-view > .team-header {grid-area:5/1;flex-wrap:wrap;justify-content:flex-start}
-html #teamView.host-round.score-view #teamStatusPanel {
-  grid-area:5/2;margin:0;display:flex;align-items:center;justify-content:flex-end;
-  background:none;border:0;min-width:0
-}
-#teamView.score-view > .team-header,
-html #teamView.host-round.score-view #teamStatusPanel {padding:.38rem .65rem;gap:.56rem}
-#teamView.score-view #teamStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-#teamView.score-view #teamActions {gap:.52rem;justify-content:flex-end}
-html:not(.three-walls) #teamView.score-view #teamCardsPanel {display:none}
-
-/* Use the left wall for the audio and exit controls. The reveal control stays in the centre. */
-html.three-walls #teamView.host-round.score-view {
-  --rail-size:1.12rem;--rail-gap:.68rem;--control-height:4rem;
-  width:var(--centre-wall);height:100%
-}
-html.three-walls #teamView.host-round.score-view .round-strip {grid-column:1}
-html.three-walls #teamView.host-round.score-view #teamStatusPanel {grid-area:3/2;padding-left:0}
-html.three-walls #teamView.score-view > .team-header {
-  position:fixed;inset:auto auto 0 0;height:var(--control-height);width:var(--side-wall);
-  padding:0 var(--wall-gutter);justify-content:space-between;background:#0c162a;
-  border-top:1px solid #344560;border-right:1px solid #35475f
-}
-html.three-walls #teamView.score-view #teamCardsPanel {bottom:var(--control-height)}
-html.three-walls #teamView.score-view #sceneScores {grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}
-html.three-walls #teamView.score-view #teamActions {flex-wrap:nowrap}
-html.three-walls #teamView.score-view #teamActions button {white-space:nowrap}
-@media (max-width:1060px) {
-  html:not(.three-walls) #teamView.score-view #hostSoundControls label {display:none}
-  html:not(.three-walls) #teamView.score-view button {padding:.44rem .66rem;font-size:.92rem}
-  html:not(.three-walls) #teamView.score-view .round-strip {grid-template-columns:max-content minmax(4.5em,11%) minmax(0,1fr)}
-  html:not(.three-walls) #teamView.score-view #sceneScores {grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr))}
-}
-@media (min-width:680px) and (max-width:830px) {
-  html:not(.three-walls) #teamView.host-round.score-view {--rail-size:14px;--rail-gap:6px}
-  html:not(.three-walls) #teamView.host-round.score-view button {padding:.35rem .48rem;font-size:.81rem}
-  html:not(.three-walls) #teamView.host-round.score-view #teamActions {width:auto;flex-wrap:nowrap}
-  html:not(.three-walls) #teamView.host-round.score-view .round-strip {grid-template-columns:max-content 5em minmax(0,1fr)}
-  html:not(.three-walls) #teamView.host-round.score-view #sceneScores {grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
-}
-@media (max-width:679px) {
-  html:not(.three-walls) #teamView.host-round.score-view {
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto auto auto minmax(136px,1fr) auto auto;
-    height:100dvh;min-height:320px
-  }
-  html:not(.three-walls) #teamView.host-round.score-view .round-strip {
-    grid-template-columns:1fr 1fr;gap:.48rem;padding:.5rem
-  }
-  html:not(.three-walls) #teamView.score-view #sceneScores {
-    grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))
-  }
-  #teamView.score-view #sceneScores li {font-size:.9em;padding:.34em .4em}
-  #teamView.score-view .scene-points {font-size:1.35em}
-  #teamView.score-view .scene-points small {display:none}
-  html:not(.three-walls) #teamView.host-round.score-view #teamStatusPanel {grid-area:5/1}
-  html:not(.three-walls) #teamView.score-view > .team-header {grid-area:6/1;justify-content:space-between}
-  html:not(.three-walls) #teamView.score-view #teamActions {width:100%;flex-wrap:wrap;justify-content:space-between}
-  html:not(.three-walls) #teamView.score-view #teamActions button {font-size:.81rem;min-height:40px;padding:.35rem .52rem}
-}
 </style>
 </head>
 
@@ -1784,7 +1638,7 @@ html.three-walls #teamView.score-view #teamActions button {white-space:nowrap}
         <p id="bonusSaved" role="status">Each team round starts with Entry 3 Maths and English. Each question lasts 60 seconds and is worth 250 points by default.</p>
         <ol>
           <li>Open the hosted game on the classroom display. In the Immersive Suite, use full screen on the combined 7680 × 1200 output. For a team game, configure Firebase in <code>firebase-config.js</code> before hosting.</li>
-          <li>Select Host Team Game, choose a difficulty and a round length, then create a room. During location guessing, use Standard view or Expand with scores to switch layouts.</li>
+          <li>Select Host Team Game, choose a difficulty and a round length, then create a room.</li>
           <li>Ask teams to scan the QR code or use Join Team Game with the six-digit room code. Check the roster, then start the game.</li>
           <li>Reveal guesses after everyone locks in or the timer ends. Use Next round to continue and Reveal final podium after the last round.</li>
         </ol>
@@ -2906,7 +2760,6 @@ html.three-walls #teamView.score-view #teamActions button {white-space:nowrap}
           <input id="teamSeconds" type="number" inputmode="numeric" min="1" max="3600" step="1" required>
         </label>
       </div>
-      <label id="scenePreference" for="largeScene"><input id="largeScene" type="checkbox" checked>Large panorama with team scores</label>
       <p id="bonusPlanInfo">Before each location, teams answer one Maths and one English question. Each has its own 60-second timer.</p>
       <div id="joinFields" hidden><label>Room code <input id="roomCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="6 digits"></label>
       <label>Team name <input id="teamName" maxlength="24" autocomplete="off" placeholder="e.g. Blue explorers"></label></div>
@@ -2935,7 +2788,6 @@ html.three-walls #teamView.score-view #teamActions button {white-space:nowrap}
           </div>
           <span class="countdown-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
         </div>
-      <ol id="sceneScores" aria-label="Live team scores and status"></ol>
     </div>
     <section id="finalPodium" class="final-podium" aria-labelledby="podiumTitle" hidden>
       <header class="podium-header">
@@ -3008,10 +2860,6 @@ html.three-walls #teamView.score-view #teamActions button {white-space:nowrap}
     </section>
     <div id="teamGrid"><div id="sceneSlot" hidden></div><div id="mapSlot"></div></div>
     <div id="teamStatusPanel" class="team-panel"><p id="teamStatus" role="status"></p><div id="teamActions">
-    <button id="toggleSceneSize" type="button" aria-controls="teamGrid sceneScores" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneSizeIcon"/></svg>
-      <span id="sceneSizeLabel"></span>
-    </button>
     <button id="toggleHostView" type="button" aria-controls="teamGrid" hidden>Show map</button>
     <button id="lockPin" class="team-primary" hidden>Lock in guess</button><button id="revealTeams" class="team-primary" hidden>Reveal guesses</button>
     <button id="advanceTeams" class="team-primary" hidden>Next round</button></div>
@@ -5848,7 +5696,7 @@ var qrcode = function() {
     document.documentElement.dataset.entry = host ? "host" : "join";
     document.body.classList.add("team-mode"); show("teamView",true);
     arrangeGameSurfaces();
-    show("joinFields",!host); show("difficultyField",host); show("bonusPlanInfo",host); show("scenePreference",host);
+    show("joinFields",!host); show("difficultyField",host); show("bonusPlanInfo",host);
     setBackgroundMusic("");
     el("leaveTeam").before(soundControls);
     teamSeconds.disabled = !host;
@@ -5903,7 +5751,6 @@ var qrcode = function() {
     state = null; clearQuiz(); show("teamPlay",false); show("teamLobby",false);
     setBackgroundMusic("");
     el("teamView").classList.remove("host-round");
-    syncSceneSize();
     updateRoundCountdown("teamCountdown", 0, DEFAULT_ROUND_SECONDS, { active: false, visible: false, sound: host });
     countdownRoundKey = undefined;
     closeRoundResults(false);
@@ -6173,7 +6020,6 @@ var qrcode = function() {
     resetLeaderboard();
     show("teamCardsPanel",false);
     el("teamScores").replaceChildren();
-    el("sceneScores").replaceChildren();
     say("teamCardsAnnouncement", "");
     teamCardNodes.clear();
     teamCardSnapshot = "";
@@ -6408,7 +6254,6 @@ var qrcode = function() {
     const snapshot = JSON.stringify([state.phase,state.roundKey,standingsRun?.stage,rows]);
     if (snapshot === teamCardSnapshot) {queueLeaderboardMotion();return;}
     teamCardSnapshot = snapshot;
-    syncSceneScores(rows);
     show("teamCardsPanel", rows.length > 0);
     say("teamCardsHeading",awards ? "Team totals" : play ? "Team status" : finished ? "Final standings" : "Leaderboard");
     const summary = awards ? "Bonus points added" : play ? rows.filter(row=>row.locked).length+" of "+rows.length+" teams locked in" :
@@ -6644,67 +6489,6 @@ var qrcode = function() {
     if (event.matches) finishRoundResults(activeRoundResults);
   });
 
-  // A display preference is local to the host. Changing it must not write to
-  // the room or recreate the panorama, the location clock or any team's pin.
-  const largeScene = el("largeScene");
-  try {largeScene.checked = localStorage.getItem("geoLargeScene") !== "false";} catch {}
-  function syncSceneSize() {
-    const locationActive = host && isLocation();
-    const large = !!locationActive && largeScene.checked;
-    const container = el("teamView");
-    const changed = large !== container.classList.contains("score-view");
-    container.classList.toggle("score-view",large);
-    show("toggleSceneSize",!!locationActive);
-    const label = large ? "Standard view" : "Expand with scores";
-    if (el("sceneSizeLabel").textContent !== label) {
-      say("sceneSizeLabel",label);
-      el("sceneSizeIcon").setAttribute("d",large ?
-        "M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6" :
-        "M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6");
-    }
-    if (changed) requestAnimationFrame(resizeGameSurfaces);
-  }
-  function saveSceneSize() {
-    try {localStorage.setItem("geoLargeScene",String(largeScene.checked));} catch {}
-    syncSceneSize();
-  }
-  largeScene.onchange = saveSceneSize;
-  el("toggleSceneSize").onclick = () => {
-    if (!host || !isLocation()) return;
-    largeScene.checked = !largeScene.checked;
-    saveSceneSize();
-  };
-
-  // Reuse the team-card model, including bonuses, colours, timeouts and lock-ins.
-  // Keep this list populated in standard view for an instant local layout change.
-  function syncSceneScores(rows) {
-    const list = el("sceneScores");
-    if (!host || !isLocation()) {list.replaceChildren();return;}
-    const top = list.scrollTop;
-    list.replaceChildren(...rows.map(row => {
-      const item = document.createElement("li");
-      item.style.setProperty("--stripe",row.colour);
-      item.style.setProperty("--stripe-tint",row.colour+"24");
-      item.classList.toggle("is-locked",row.locked);
-      item.classList.toggle("expired",!row.locked && !remaining());
-      const name = document.createElement("span");
-      name.className = "scene-name";
-      name.textContent = name.title = row.name;
-      const status = document.createElement("span");
-      status.className = "scene-state";
-      status.textContent = row.status;
-      const points = document.createElement("strong");
-      points.className = "scene-points";
-      const unit = document.createElement("small");
-      unit.textContent = "pts";
-      points.append(row.total.toLocaleString(),unit);
-      points.setAttribute("aria-label",row.total.toLocaleString()+" points");
-      item.append(name,status,points);
-      return item;
-    }));
-    list.scrollTop = top;
-  }
-
   function showHostMap(visible) {
     el("teamGrid").classList.toggle("map-selected", visible);
     say("toggleHostView",visible ? "Show panorama" : "Show map");
@@ -6724,7 +6508,6 @@ var qrcode = function() {
       show("toggleHostView",roundVisible && !quiz);
     }
     teamView.dataset.phase = state.phase;
-    syncSceneSize();
     if (wasQuiz && !quiz) {
       clearQuiz(); error("");
       document.body.scrollTop = 0;
