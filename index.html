@@ -689,11 +689,8 @@ body.team-mode .app,body.team-mode .overlay {display:none}
 #teamView a {color:#80e8ee}
 #teamError {background:#67331d;padding:12px;border-radius:8px}
 #teamNetwork:empty {display:none}
-#teamQR svg {width:180px;height:180px;background:white}
-#showCode {font-size:2em;letter-spacing:.15em}
 #teamGrid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 #teamGrid .viewer-shell,#teamGrid .map-shell {height:clamp(280px,48vh,650px);min-height:0}
-#roster li {padding:.35em 0}
 .team-cards-header {display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px}
 .team-cards-header h3 {margin:0;font-size:1.1rem}
 .team-cards-header p {margin:0;color:#c5d5ec;font-size:.95rem}
@@ -1156,7 +1153,7 @@ html.three-walls {
 .three-walls #hostSoundControls label {display:flex;align-items:center;margin:0;gap:.55rem}
 .three-walls #teamView #hostVolume {width:7rem;min-height:1.5rem;margin:0;padding:0}
 .three-walls :is(#teamError,#teamNetwork) {margin:0;font-size:1rem}
-.three-walls :is(#teamSetup,#teamLobby) {
+.three-walls #teamSetup {
   width:min(88%,80rem);align-self:center;margin:auto 0;min-height:0;max-height:100%;
   padding:1.35rem 2rem;overflow:auto;text-align:center
 }
@@ -1168,13 +1165,7 @@ html.three-walls {
 .three-walls .round-strip .team-header {display:grid;gap:.25rem}
 .three-walls .welcome-content #hostSoundControls {font-size:1rem}
 .three-walls #hostMute {min-height:2.2rem}
-.three-walls #hostInvite p {margin:.45rem 0}
-.three-walls #teamQR svg {width:min(33vh,16rem);height:min(33vh,16rem);vertical-align:middle}
-.three-walls #beginRounds {margin-top:.85rem}
-.three-walls #lobbyTeams {text-align:left}
-.three-walls #lobbyNote {margin:.3rem 0 1rem;color:#b9c9df}
-.three-walls #roster {display:grid;gap:.55rem;list-style:none;margin:0;padding:0}
-.three-walls #roster li {padding:.7rem 1rem;background:#182a42;border:1px solid #344760;border-radius:.55rem;overflow-wrap:anywhere}
+
 .three-walls #teamPlay:not([hidden]) {flex:1;display:flex;flex-direction:column;gap:var(--wall-gap);min-height:0}
 .three-walls .round-strip {flex:none;display:flex;align-items:center;justify-content:space-between;gap:1.2rem}
 .three-walls #teamPlay .round-strip h2 {margin:0;font-size:1.4rem}
@@ -1247,14 +1238,14 @@ html.three-walls {
 .three-walls .score-result-points {font-size:2.25rem}
 /* Entry 3 team rounds. On three walls the score cards and atlas stay in their existing side panels. */
 #bonusPlay {
-  --mint:#72e7d0;--paper:#fffbf0;--ink:#102641;
+  --mint:#72e7d0;--ticket:#a7d9ff;--paper:#fffbf0;--ink:#102641;
   --gap:clamp(.72rem,1.7dvh,1.45rem);
   --card-pad:clamp(1rem,2.7dvh,2.2rem);
   --copy:clamp(1.04rem,min(1.55vw,2.6dvh),2.05rem);
   flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;overflow:auto;
   font-size:var(--copy);line-height:1.3;overflow-wrap:anywhere;padding:2px 2px var(--gap);
 }
-#bonusPlay :is(h3,h4,p,dl,dd,ol) {margin:0}
+#bonusPlay :is(h3,h4,p,ol) {margin:0}
 #bonusPlay :is(h3,h4):focus {outline:none}
 #bonusPlay button:focus-visible,#challengeEditor :focus-visible {outline:3px solid #ffe29a;outline-offset:3px}
 #bonusPlay > section,#bonusQuestion {width:min(100%,94em);flex:none;margin:auto}
@@ -1274,18 +1265,12 @@ html.three-walls {
 }
 .travel-ticket {background:var(--paper);color:var(--ink);display:flex;flex-direction:column}
 .travel-ticket header {
-  background:var(--ticket,#87ebd3);padding:.72em var(--card-pad);font-size:1.14em;font-weight:700
+  background:var(--ticket);padding:.72em var(--card-pad);font-size:1.14em;font-weight:700
 }
 .travel-ticket header svg {width:1.38em;height:1.38em;flex:none}
-#bonusFigures,#bonusNotice {
+#bonusNotice {
   flex:1;display:flex;flex-direction:column;justify-content:center;padding:.55em var(--card-pad)
 }
-#bonusFigures div {
-  display:flex;align-items:center;justify-content:space-between;gap:.65em;padding:.95em 0
-}
-#bonusFigures div+div {border-top:1px solid #15233938}
-#bonusFigures dt {color:#34485b}
-#bonusFigures dd {font-size:1.46em;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 #bonusNotice strong {color:#445469;font-size:.78em;letter-spacing:.085em;text-transform:uppercase}
 #bonusNotice p {line-height:1.46;margin:.52em 0 0}
 .ticket-foot {
@@ -1350,7 +1335,6 @@ html.three-walls {
 #bonusAwards b {font-size:1.18em}
 #bonusAwards strong {font-size:1.55em;font-variant-numeric:tabular-nums;color:#ffdc87;text-align:right}
 #bonusAwards .no-bonus strong {color:#c8d9ef}
-#bonusFeedback {display:grid;grid-template-columns:1fr 1fr;gap:.9em}
 #bonusFeedback p {display:grid;align-content:start;gap:.36em;line-height:1.36;font-size:.92em;color:#d6e3f6}
 #bonusFeedback b {color:var(--mint);font-size:1.06em}
 @media(prefers-reduced-motion:no-preference) {
@@ -1402,8 +1386,6 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
   .bonus-columns {grid-template-columns:1fr}
   .travel-ticket header {padding:.56em var(--card-pad);font-size:1.04em}
   .ticket-foot {display:none}
-  #bonusFigures div {padding:.32em 0}
-  #bonusFigures dd {font-size:1.17em}
   #bonusNotice {padding:.81em var(--card-pad)}
   #bonusNotice p {margin:.32em 0 0;line-height:1.35}
   .bonus-task {gap:.56em}
@@ -1417,7 +1399,6 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
   #bonusAwards li {grid-template-columns:minmax(0,1fr) auto;gap:.25em .48em;padding:.62em}
   #bonusAwards strong {grid-area:1 / 2 / 3 / 3;font-size:1.3em}
   #bonusAwards b {font-size:1.05em}
-  #bonusFeedback {grid-template-columns:1fr}
   #bonusConfirmed h3 {font-size:1.8em}
   #bonusConfirmed p {font-size:1em}
 }
@@ -1449,6 +1430,315 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
 @media(max-width:600px) {
   #challengeEditor .edit-fields,#challengeEditor .edit-options {grid-template-columns:1fr}
   #challengeEditor {padding:.9rem}
+}
+/* A host can change the height of the panorama during play without leaving the room. */
+#teamView #scenePreference {
+  display:flex;align-items:center;gap:.6em;margin:.9em 0;font-weight:700;cursor:pointer
+}
+#teamView #largeScene {
+  display:inline-block;width:1.3em;height:1.3em;min-height:0;flex:none;
+  padding:0;margin:0;accent-color:#61e1cd;cursor:pointer
+}
+.three-walls #teamView #scenePreference {justify-content:center}
+#teamView #toggleSceneSize {display:inline-flex;align-items:center;justify-content:center;gap:.54em}
+#toggleSceneSize svg {width:1.1em;height:1.1em;flex:none}
+#teamView #toggleSceneSize:focus-visible,#sceneScores:focus-visible {outline:3px solid #8ef6e7;outline-offset:2px}
+#sceneScores {display:none}
+
+/* One shallow strip for the clock, team names, live status and points.
+   Keep the viewer on its own row so that no controls obscure the panorama. */
+html #teamView.host-round.score-view {
+  --rail-gap:clamp(8px,1.35dvh,1.2rem);
+  --rail-size:clamp(15px,2.02dvh,24px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto auto minmax(0,1fr) auto;
+  gap:0;padding:0;margin:0 auto;height:100dvh;min-height:0;max-width:none;
+  background:#0a172c
+}
+#teamView.score-view #teamNetwork {grid-area:1/1/2/-1}
+#teamView.score-view #teamError {grid-area:2/1/3/-1}
+#teamView.score-view :is(#teamNetwork:not(:empty),#teamError) {margin:0;padding:.48em 1em}
+html #teamView.host-round.score-view #teamPlay:not([hidden]) {display:contents}
+html #teamView.host-round.score-view .round-strip {
+  grid-area:3/1/4/-1;min-width:0;display:grid;align-items:center;
+  grid-template-columns:max-content minmax(6.8em,13%) minmax(0,1fr);
+  gap:var(--rail-gap);padding:.42em .8em;
+  font-size:var(--rail-size);background:linear-gradient(105deg,#122942,#0a172c 74%)
+}
+#teamView.score-view .round-strip .team-header {
+  display:grid;align-content:center;gap:.2em;justify-items:start;line-height:1.1
+}
+html #teamView.host-round.score-view #teamHeading {font-size:1em;line-height:1.15;margin:0}
+#teamView.score-view #wallTeamSummary:not(:empty) {display:block;color:#a7dbd8;font-size:.79em;line-height:1.1}
+html #teamView.host-round.score-view #teamCountdown {
+  display:grid;min-width:0;gap:.19em;padding:0 .45em;
+  background:none;border:0;margin:0;align-content:center
+}
+#teamView.score-view .countdown-heading {display:contents}
+#teamView.score-view .countdown-heading > div:first-child {display:none}
+#teamView.score-view .countdown-readout {order:0;justify-self:center;gap:.28em}
+html #teamView.host-round.score-view .round-countdown .countdown-number {
+  font-size:1.66em;line-height:1;min-width:0
+}
+html #teamView.host-round.score-view .countdown-track {height:.34em;width:100%}
+#teamView.score-view .countdown-unit {font-size:.81em}
+#teamView.score-view #sceneScores {
+  display:grid;min-width:0;gap:.4em;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5em),1fr));
+  list-style:none;margin:0;padding:0;max-height:7.5em;overflow:auto;
+  scrollbar-width:thin;scrollbar-color:#9ab8de #0c182c;overscroll-behavior:contain
+}
+#sceneScores li {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto;align-items:center;gap:.12em .5em;
+  min-width:0;padding:.31em .74em .31em .82em;line-height:1.1;
+  background:linear-gradient(110deg,var(--stripe-tint),transparent 78%),#182942;
+  border:1px solid #374c68;border-left:.31em solid var(--stripe);border-radius:.48em
+}
+#sceneScores .scene-name {
+  min-width:0;font-size:1.12em;font-weight:700;line-height:1.16;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+#sceneScores .scene-state {
+  grid-area:2/1;font-size:.81em;font-weight:600;color:#c2d3ef;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden
+}
+#sceneScores .scene-points {
+  display:flex;gap:.22em;align-items:baseline;grid-area:1/2/3/3;
+  font-size:1.66em;font-weight:750;line-height:1;font-variant-numeric:tabular-nums
+}
+#sceneScores .scene-points small {font-size:.49em;font-weight:500;color:#c2d3ef}
+#sceneScores li.is-locked {background:linear-gradient(100deg,#103e42,#123045);border-color:#42847e;border-left-color:var(--stripe)}
+#sceneScores .is-locked .scene-state {color:#8df8cc}
+#sceneScores .expired .scene-state {color:#ffcf98}
+#teamView.score-view #teamGrid.host-grid {
+  grid-area:4/1/5/-1;width:100%;height:100%;min-height:0;min-width:0;margin:0;gap:0
+}
+#teamView.score-view #teamGrid .viewer-shell,
+#teamView.score-view #teamGrid .map-shell {border:0;border-radius:0;height:100%;min-height:0}
+#teamView.score-view > .team-header h1 {display:none}
+#teamView.score-view > .team-header {grid-area:5/1;flex-wrap:wrap;justify-content:flex-start}
+html #teamView.host-round.score-view #teamStatusPanel {
+  grid-area:5/2;margin:0;display:flex;align-items:center;justify-content:flex-end;
+  background:none;border:0;min-width:0
+}
+#teamView.score-view > .team-header,
+html #teamView.host-round.score-view #teamStatusPanel {padding:.38rem .65rem;gap:.56rem}
+#teamView.score-view #teamStatus {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#teamView.score-view #teamActions {gap:.52rem;justify-content:flex-end}
+html:not(.three-walls) #teamView.score-view #teamCardsPanel {display:none}
+
+/* Use the left wall for the audio and exit controls. The reveal control stays in the centre. */
+html.three-walls #teamView.host-round.score-view {
+  --rail-size:1.12rem;--rail-gap:.68rem;--control-height:4rem;
+  width:var(--centre-wall);height:100%
+}
+html.three-walls #teamView.host-round.score-view .round-strip {grid-column:1}
+html.three-walls #teamView.host-round.score-view #teamStatusPanel {grid-area:3/2;padding-left:0}
+html.three-walls #teamView.score-view > .team-header {
+  position:fixed;inset:auto auto 0 0;height:var(--control-height);width:var(--side-wall);
+  padding:0 var(--wall-gutter);justify-content:space-between;background:#0c162a;
+  border-top:1px solid #344560;border-right:1px solid #35475f
+}
+html.three-walls #teamView.score-view #teamCardsPanel {bottom:var(--control-height)}
+html.three-walls #teamView.score-view #sceneScores {grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}
+html.three-walls #teamView.score-view #teamActions {flex-wrap:nowrap}
+html.three-walls #teamView.score-view #teamActions button {white-space:nowrap}
+@media (max-width:1060px) {
+  html:not(.three-walls) #teamView.score-view #hostSoundControls label {display:none}
+  html:not(.three-walls) #teamView.score-view button {padding:.44rem .66rem;font-size:.92rem}
+  html:not(.three-walls) #teamView.score-view .round-strip {grid-template-columns:max-content minmax(4.5em,11%) minmax(0,1fr)}
+  html:not(.three-walls) #teamView.score-view #sceneScores {grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr))}
+}
+@media (min-width:680px) and (max-width:830px) {
+  html:not(.three-walls) #teamView.host-round.score-view {--rail-size:14px;--rail-gap:6px}
+  html:not(.three-walls) #teamView.host-round.score-view button {padding:.35rem .48rem;font-size:.81rem}
+  html:not(.three-walls) #teamView.host-round.score-view #teamActions {width:auto;flex-wrap:nowrap}
+  html:not(.three-walls) #teamView.host-round.score-view .round-strip {grid-template-columns:max-content 5em minmax(0,1fr)}
+  html:not(.three-walls) #teamView.host-round.score-view #sceneScores {grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+}
+@media (max-width:679px) {
+  html:not(.three-walls) #teamView.host-round.score-view {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto minmax(136px,1fr) auto auto;
+    height:100dvh;min-height:320px
+  }
+  html:not(.three-walls) #teamView.host-round.score-view .round-strip {
+    grid-template-columns:1fr 1fr;gap:.48rem;padding:.5rem
+  }
+  html:not(.three-walls) #teamView.score-view #sceneScores {
+    grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr))
+  }
+  #teamView.score-view #sceneScores li {font-size:.9em;padding:.34em .4em}
+  #teamView.score-view .scene-points {font-size:1.35em}
+  #teamView.score-view .scene-points small {display:none}
+  html:not(.three-walls) #teamView.host-round.score-view #teamStatusPanel {grid-area:5/1}
+  html:not(.three-walls) #teamView.score-view > .team-header {grid-area:6/1;justify-content:space-between}
+  html:not(.three-walls) #teamView.score-view #teamActions {width:100%;flex-wrap:wrap;justify-content:space-between}
+  html:not(.three-walls) #teamView.score-view #teamActions button {font-size:.81rem;min-height:40px;padding:.35rem .52rem}
+}
+/* Host lobby. Names can fill the list, never the row containing Start game. */
+html[data-entry="host"] #teamView[data-phase="lobby"] {
+  display:flex;flex-direction:column;
+  height:100vh;height:100dvh;min-height:0;
+  --lobby-gap:clamp(.7rem,1.7dvh,1.3rem);
+  --lobby-inset:clamp(.9rem,2.5dvh,1.8rem);
+  gap:var(--lobby-gap)
+}
+html[data-entry="host"] #teamView[data-phase="lobby"] > .team-header {flex:none}
+html[data-entry="host"] #teamView[data-phase="lobby"] :is(#teamError,#teamNetwork:not(:empty)) {
+  flex:none;margin:0;max-height:14dvh;overflow:auto;overflow-wrap:anywhere
+}
+html[data-entry="host"] #teamLobby {
+  flex:1;min-height:0;min-width:0;margin:0;
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-rows:auto minmax(0,1fr);gap:var(--lobby-gap);
+  padding:var(--lobby-inset);text-align:left;overflow:visible
+}
+html[data-entry="host"] .lobby-heading {
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;min-width:0;padding-bottom:var(--lobby-gap);border-bottom:1px solid #344a67
+}
+html[data-entry="host"] #teamView #lobbyTitle {margin:0;font-size:clamp(1.55rem,3.5dvh,2.3rem);line-height:1.12}
+html[data-entry="host"] #lobbySettings {margin:.4em 0 0;line-height:1.36}
+#teamView #beginRounds {
+  margin:0;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  gap:.65em;padding:.78em 1.28em;min-height:48px;white-space:nowrap;
+  font-size:1.16rem;border:1px solid #92f8dd;border-radius:.65em;
+  background:#69e8cf;color:#092b2d;box-shadow:0 4px 15px #050f2326
+}
+#teamView #beginRounds:enabled:hover {background:#9af6e3}
+#teamView #beginRounds:disabled {opacity:.62;box-shadow:none}
+#teamLobby :is(button,a,#roster):focus-visible {outline:3px solid #ffdb86;outline-offset:2px}
+#hostInvite {
+  min-height:0;min-width:0;display:flex;flex-direction:column;
+  align-items:center;gap:var(--lobby-gap);overflow:auto;
+  padding:.25rem;text-align:center
+}
+#teamQR {flex:none;margin-top:auto;line-height:0}
+#teamQR svg {
+  display:block;width:min(31dvh,18rem,34vw);height:auto;aspect-ratio:1;
+  border-radius:.6rem;background:white
+}
+.lobby-code {max-width:29em;min-width:0;margin-bottom:auto;line-height:1.38}
+.lobby-code h3 {font-size:1.35em;line-height:1.2;margin:0 0 .25em}
+#hostInvite .lobby-code p {margin:0;color:#c2d1e8}
+#showCode {
+  display:block;color:#87f4db;font-size:clamp(2.15rem,5.65dvh,3.35rem);
+  letter-spacing:.13em;line-height:1.12;margin:.22em 0;
+  font-variant-numeric:tabular-nums;padding-left:.13em
+}
+#joinLink {display:inline-block;line-height:1.7}
+html[data-entry="host"] #lobbyTeams {
+  display:flex;flex-direction:column;gap:.75rem;
+  min-width:0;min-height:0;overflow:hidden;text-align:left
+}
+html[data-entry="host"]:not(.three-walls) #lobbyTeams {
+  border-left:1px solid #344a67;padding-left:var(--lobby-inset)
+}
+html[data-entry="host"] .roster-heading {
+  display:flex;flex:none;justify-content:space-between;align-items:center;
+  min-height:max(44px,2.7rem);gap:.55rem
+}
+html[data-entry="host"] #lobbyNote {margin:0;font-size:1.2em;font-weight:700;color:#f5faff}
+#rosterControls {display:flex;gap:.48rem}
+#teamView #rosterControls button {
+  display:grid;place-items:center;padding:0;min-height:44px;min-width:44px;
+  height:2.6rem;width:2.6rem;border-radius:.6rem;border-color:#536e8f
+}
+#teamView #rosterControls button:enabled:hover {background:#355678}
+#teamView #rosterControls button:disabled {opacity:.41}
+#teamLobby button svg {width:1.2em;height:1.2em;flex:none}
+#rosterEmpty {margin:0;color:#b8c9e3;line-height:1.45}
+#teamView #roster {
+  flex:1;min-height:0;min-width:0;
+  display:grid;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));
+  gap:.52rem;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  touch-action:pan-y;scrollbar-gutter:stable;scrollbar-color:#8da9cb #101e34;
+  list-style:none;counter-reset:joined;margin:0;padding:.12rem .36rem .3rem .08rem
+}
+#teamView #roster li {
+  display:flex;align-items:center;gap:.68em;min-width:0;
+  overflow-wrap:anywhere;padding:.68em .78em;border-radius:.6em;
+  border:1px solid #354b67;background:#182d49;
+  font-weight:600;line-height:1.24;counter-increment:joined
+}
+#teamView #roster li::before {
+  content:counter(joined);flex:none;color:#9aecd8;font-weight:600;
+  font-size:.85em;font-variant-numeric:tabular-nums;min-width:2ch;text-align:center
+}
+
+/* On the projector the roster remains on the left, with the QR code and start control in the centre. */
+html.three-walls[data-entry="host"] #teamLobby {
+  grid-template-columns:minmax(0,1fr);width:min(93%,91rem);max-height:100%;
+  --lobby-inset:1.45rem;--lobby-gap:1rem
+}
+.three-walls #teamView #lobbyTeams {inset:0 auto 0 0;gap:.8rem}
+.three-walls #teamView #lobbyNote {font-size:1.55rem}
+.three-walls #teamView #roster {grid-template-columns:repeat(2,minmax(0,1fr));font-size:1.2rem}
+html.three-walls[data-entry="host"] #teamView #lobbyTitle {font-size:2.1rem}
+.three-walls #teamView #beginRounds {font-size:1.46rem;padding:.72em 1.35em}
+.three-walls #hostInvite {
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:3rem;
+  align-items:center;text-align:left;justify-self:center;max-width:74rem
+}
+.three-walls #teamQR {margin:0}
+.three-walls #teamQR svg {width:min(48vh,24rem);height:auto}
+.three-walls .lobby-code {margin:0;font-size:1.45rem}
+.three-walls .lobby-code h3 {font-size:2.55rem}
+.three-walls #showCode {font-size:5rem;margin:.28em 0;padding:0}
+@media(max-width:1100px), (max-height:690px) {
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] {padding:12px;gap:10px}
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] > .team-header {gap:.6rem}
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] > .team-header h1 {margin:0 auto 0 0;font-size:1.2rem;width:auto}
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] > .team-header button {padding:.55rem .7rem;min-height:40px;font-size:.94rem}
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] #hostSoundControls label {display:none}
+  html:not(.three-walls) #hostInvite {gap:.58rem}
+}
+@media(max-width:680px) {
+  html[data-entry="host"] #teamLobby {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);
+    --lobby-inset:.75rem;--lobby-gap:.63rem
+  }
+  html[data-entry="host"] .lobby-heading {gap:.55rem}
+  html[data-entry="host"] #teamView #lobbyTitle {font-size:1.24rem}
+  html[data-entry="host"] #lobbySettings {font-size:.82rem}
+  #teamView #beginRounds {font-size:.96rem;padding:.7rem .86rem;gap:.35rem}
+  #hostInvite {display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;max-height:34dvh}
+  #teamQR {margin:0}
+  #teamQR svg {width:min(32vw,24dvh,11rem)}
+  .lobby-code {font-size:.86rem;margin:0}
+  .lobby-code h3 {font-size:1.14em}
+  #showCode {font-size:clamp(1.15rem,5.2vw,1.9rem);letter-spacing:.07em;padding:0}
+  html[data-entry="host"]:not(.three-walls) #lobbyTeams {border:0;border-top:1px solid #344a67;padding:.46rem 0 0;gap:.45rem}
+  #teamView #roster {font-size:.95rem}
+  html[data-entry="host"] #lobbyNote {font-size:1em}
+}
+@media(max-width:600px), (max-height:510px) {
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] > .team-header h1 {display:none}
+  html:not(.three-walls)[data-entry="host"] #teamView[data-phase="lobby"] > .team-header {justify-content:space-between}
+}
+@media(max-height:520px) {
+  html:not(.three-walls)[data-entry="host"] #teamLobby {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+    --lobby-inset:.65rem;--lobby-gap:.5rem
+  }
+  html:not(.three-walls)[data-entry="host"] #teamView #lobbyTitle {font-size:1.2rem}
+  html:not(.three-walls)[data-entry="host"] #lobbySettings {font-size:.8rem}
+  html:not(.three-walls)[data-entry="host"] #hostInvite {display:flex;max-height:none;text-align:center}
+  html:not(.three-walls) #teamQR svg {width:min(29dvh,28vw)}
+  html:not(.three-walls) .lobby-code {font-size:.85rem}
+  html:not(.three-walls) #showCode {font-size:1.5rem}
+}
+
+@media(min-width:560px) and (max-height:520px) {
+  html:not(.three-walls)[data-entry="host"] #hostInvite {
+    display:grid;grid-template-columns:auto minmax(0,1fr);text-align:left;gap:.65rem
+  }
+  html:not(.three-walls) #teamQR,html:not(.three-walls) .lobby-code {margin:0}
+  html:not(.three-walls) #teamQR svg {width:min(32dvh,18vw)}
+  html:not(.three-walls) .lobby-code {font-size:.82rem}
+  html:not(.three-walls) #showCode {font-size:clamp(1rem,3.3vw,1.5rem);padding-left:0;letter-spacing:.07em}
 }
 </style>
 </head>
@@ -1552,7 +1842,7 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
     <h2 id="wallBriefingTitle">Game information</h2>
     <dl>
       <div><dt>Rounds per game</dt><dd>Up to <span id="wallRoundLimit"></span></dd></div>
-      <div><dt>Team bonus questions</dt><dd>2 × 60 sec</dd></div>
+      <div><dt>English bonus question</dt><dd>60 sec</dd></div>
       <div><dt>Time per location</dt><dd><span id="wallTimeLimit"></span> sec</dd></div>
     </dl>
   </aside>
@@ -1614,7 +1904,7 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
         <button class="btn btn-secondary menu-back" type="button">← Choose your game</button>
         <h2 id="tutorialHeading" tabindex="-1">Tutorial</h2>
         <ol>
-          <li>In team games, answer one Maths and one English question on your phone before each location. You have 60 seconds for each. Choose an answer, then lock it in. If time runs out, your last saved choice counts.</li>
+          <li>Before each location, your team has 60 seconds to answer one Functional Skills English question. Read the notice on your phone, choose an answer and lock it in. If time runs out, your last saved choice counts.</li>
           <li>When all teams lock in, the game moves on automatically. The bonus screen shows who earned points.</li>
           <li>Look around the 360° scene for clues such as signs, buildings or landmarks.</li>
           <li>Discuss where you think you are and tap the map to place a pin.</li>
@@ -1634,12 +1924,12 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
           <div id="setupSoundSlot"></div>
         </div>
         <p id="timerHelp">Enter 1–3,600 whole seconds. This sets the location timer for solo play and new team games on this device.</p>
-        <button type="button" class="btn btn-secondary" id="editBonus">Edit team bonus questions</button>
-        <p id="bonusSaved" role="status">Each team round starts with Entry 3 Maths and English. Each question lasts 60 seconds and is worth 250 points by default.</p>
+        <button type="button" class="btn btn-secondary" id="editBonus">Edit English bonus questions</button>
+        <p id="bonusSaved" role="status">Each team round starts with one Entry 3 Functional Skills English question. Teams have 60 seconds to answer and earn 250 points for a correct answer by default.</p>
         <ol>
           <li>Open the hosted game on the classroom display. In the Immersive Suite, use full screen on the combined 7680 × 1200 output. For a team game, configure Firebase in <code>firebase-config.js</code> before hosting.</li>
-          <li>Select Host Team Game, choose a difficulty and a round length, then create a room.</li>
-          <li>Ask teams to scan the QR code or use Join Team Game with the six-digit room code. Check the roster, then start the game.</li>
+          <li>Select Host Team Game, choose a difficulty and a round length, then create a room. During location guessing, use Standard view or Expand with scores to switch layouts.</li>
+          <li>Ask teams to scan the QR code or use Join Team Game with the six-digit room code. Check the team list, then select Start game at the top of the lobby.</li>
           <li>Reveal guesses after everyone locks in or the timer ends. Use Next round to continue and Reveal final podium after the last round.</li>
         </ol>
         <p>To add locations, place the JPGs alongside <code>index.html</code> and add their exact filenames and difficulty to <code>LOCATIONS</code>. Level 1 includes 12 built-in preview photos. Matching JPGs provide the full-resolution views.</p>
@@ -1663,10 +1953,10 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
 <dialog id="challengeEditor" aria-labelledby="editBonusHeading">
   <form id="challengeForm">
     <div class="edit-row">
-      <h2 id="editBonusHeading">Team bonus questions</h2>
+      <h2 id="editBonusHeading">English bonus questions</h2>
       <button type="button" id="cancelEdit" aria-label="Close without saving">×</button>
     </div>
-    <p>Choose a round to edit. Each question lasts 60 seconds. Changes apply to new rooms hosted in this browser.</p>
+    <p>Choose a round to edit its notice and question. Teams have 60 seconds to answer. Changes apply to new rooms hosted in this browser.</p>
     <label>Round <select id="editRound"></select></label>
     <div id="editContext" class="edit-fields"></div>
     <div id="editSubjects"></div>
@@ -2760,20 +3050,48 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
           <input id="teamSeconds" type="number" inputmode="numeric" min="1" max="3600" step="1" required>
         </label>
       </div>
-      <p id="bonusPlanInfo">Before each location, teams answer one Maths and one English question. Each has its own 60-second timer.</p>
+      <label id="scenePreference" for="largeScene"><input id="largeScene" type="checkbox" checked>Large panorama with team scores</label>
+      <p id="bonusPlanInfo">Before each location, teams have 60 seconds to answer one Entry 3 Functional Skills English question for bonus points.</p>
       <div id="joinFields" hidden><label>Room code <input id="roomCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="6 digits"></label>
       <label>Team name <input id="teamName" maxlength="24" autocomplete="off" placeholder="e.g. Blue explorers"></label></div>
       <button id="enterRoom" class="team-primary">Create room</button>
     </form>
   </section>
-  <section id="teamLobby" class="team-panel" hidden><h2 id="lobbyTitle">Team lobby</h2>
-    <p id="lobbySettings"></p>
-    <div id="hostInvite" hidden><p>Scan to join or open the game and choose <b>Join Team Game</b>.</p><div id="teamQR"></div><p>Room code <strong id="showCode"></strong></p><a id="joinLink">Open phone controller</a></div>
-    <div id="lobbyTeams">
-      <h3 class="wall-label">Teams</h3>
-      <p id="lobbyNote"></p><ul id="roster"></ul>
+  <section id="teamLobby" class="team-panel" aria-labelledby="lobbyTitle" hidden>
+    <header class="lobby-heading">
+      <div>
+        <h2 id="lobbyTitle">Team lobby</h2>
+        <p id="lobbySettings"></p>
+      </div>
+      <button id="beginRounds" type="button" class="team-primary" hidden disabled>
+        <span>Start game</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </header>
+    <div id="hostInvite" hidden>
+      <div id="teamQR" role="img" aria-label="Scan to join this room"></div>
+      <div class="lobby-code">
+        <h3>Scan to join</h3>
+        <p>Or select <b>Join Team Game</b> and enter the room code.</p>
+        <strong id="showCode"></strong>
+        <a id="joinLink">Open phone controller</a>
+      </div>
     </div>
-    <button id="beginRounds" class="team-primary" hidden>Start first round</button>
+    <section id="lobbyTeams" aria-labelledby="lobbyNote">
+      <div class="roster-heading">
+        <p id="lobbyNote" role="status" aria-atomic="true"></p>
+        <div id="rosterControls" hidden>
+          <button type="button" id="rosterUp" aria-label="Scroll teams up" title="Scroll teams up" aria-controls="roster">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+          </button>
+          <button type="button" id="rosterDown" aria-label="Scroll teams down" title="Scroll teams down" aria-controls="roster">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="rosterEmpty" hidden>Waiting for the first team to join.</p>
+      <ul id="roster" role="list" aria-label="Teams in this room" tabindex="0" hidden></ul>
+    </section>
   </section>
   <section id="teamPlay" hidden>
     <div class="round-strip">
@@ -2788,6 +3106,7 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
           </div>
           <span class="countdown-announcement" role="status" aria-live="polite" aria-atomic="true"></span>
         </div>
+      <ol id="sceneScores" aria-label="Live team scores and status"></ol>
     </div>
     <section id="finalPodium" class="final-podium" aria-labelledby="podiumTitle" hidden>
       <header class="podium-header">
@@ -2814,6 +3133,7 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
     </section>
     <!-- The same question is shown on the host and on each team controller. -->
     <section id="bonusPlay" aria-labelledby="bonusTitle" hidden>
+      <p id="bonusWaiting" role="status" hidden>Waiting for the English question…</p>
       <div id="bonusQuestion">
         <div class="bonus-intro">
           <div>
@@ -2827,7 +3147,6 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
             <header><span id="bonusDocument"></span>
               <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="14"/><path d="m9 23 13-13M11 10h11v11"/></svg>
             </header>
-            <dl id="bonusFigures"></dl>
             <div id="bonusNotice"><strong id="bonusNoticeTitle"></strong><p id="bonusText"></p></div>
             <div class="ticket-foot" aria-hidden="true"><i></i><span id="bonusTicketNo"></span></div>
           </article>
@@ -2860,6 +3179,10 @@ html[data-entry="join"] #bonusTeam {display:block;margin-bottom:.25em}
     </section>
     <div id="teamGrid"><div id="sceneSlot" hidden></div><div id="mapSlot"></div></div>
     <div id="teamStatusPanel" class="team-panel"><p id="teamStatus" role="status"></p><div id="teamActions">
+    <button id="toggleSceneSize" type="button" aria-controls="teamGrid sceneScores" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="sceneSizeIcon"/></svg>
+      <span id="sceneSizeLabel"></span>
+    </button>
     <button id="toggleHostView" type="button" aria-controls="teamGrid" hidden>Show map</button>
     <button id="lockPin" class="team-primary" hidden>Lock in guess</button><button id="revealTeams" class="team-primary" hidden>Reveal guesses</button>
     <button id="advanceTeams" class="team-primary" hidden>Next round</button></div>
@@ -5216,69 +5539,67 @@ var qrcode = function() {
     const examples = [
       {
         title:"Catch the coach",documentTitle:"Return ticket",colour:"#87ebd3",points:250,
-        firstLabel:"Ticket price",firstValue:"£6.75",secondLabel:"Cash paid",secondValue:"£10.00",
         noticeHeading:"Change of departure bay",
         notice:"The 10.15 am coach has moved from Bay 4 to Bay 6. If you need to buy a ticket, use the machine at Bay 2.",
-        maths:{prompt:"How much change should you get?",options:["£3.75","£3.25","£4.25"],correct:1,explanation:"£10.00 − £6.75 = £3.25. Add the change to the fare to check."},
         english:{prompt:"You have your ticket. Where should you go to board the 10.15 am coach?",options:["Bay 2","Bay 4","Bay 6"],correct:2,explanation:"The coach has moved to Bay 6. Bay 4 was the old stop and Bay 2 is for buying tickets."}
       },
       {
         title:"Board the ferry",documentTitle:"Ferry booking desk",colour:"#98d4fd",points:250,
-        firstLabel:"Passenger limit",firstValue:"240",secondLabel:"Places booked",secondValue:"168",
         noticeHeading:"Message from the crew",
         notice:"Strong winds have made the top deck unsafe. Please stay inside until a member of the crew tells you the deck is open again.",
-        maths:{prompt:"How many passenger places are still available?",options:["72","82","108"],correct:0,explanation:"240 − 168 = 72 places. Check by adding 168 and 72."},
         english:{prompt:"What is the main purpose of the crew’s message?",options:["To sell tickets","To keep passengers safe","To explain a delay"],correct:1,explanation:"The crew warn passengers about the wind and tell them how to stay safe."}
       },
       {
         title:"Join the museum tour",documentTitle:"Guided tour pass",colour:"#ffd58a",points:250,
-        firstLabel:"Start time",firstValue:"10.20 am",secondLabel:"Tour length",secondValue:"45 minutes",
         noticeHeading:"Visitor update",
         notice:"The lift is temporarily closed. An engineer is fixing it this morning. We expect it to open again after lunch. Ask at reception for another route.",
-        maths:{prompt:"What time does the tour finish?",options:["10.55 am","11.15 am","11.05 am"],correct:2,explanation:"40 minutes takes you from 10.20 am to 11.00 am. Five more minutes takes you to 11.05 am."},
         english:{prompt:"What does “temporarily” mean in this notice?",options:["For a short time","For ever","Every morning"],correct:0,explanation:"The lift should open again after lunch. That tells us the closure will last for a short time."}
       },
       {
         title:"Hire bikes for the group",documentTitle:"Cycle hire booking",colour:"#c8bbff",points:250,
-        firstLabel:"Bikes needed",firstValue:"12",secondLabel:"Hire per bike",secondValue:"£4.00",
         noticeHeading:"What to bring",
         notice:"We provide a helmet with every bike. Bring your own water bottle. Lockers are available for an extra £1 each.",
-        maths:{prompt:"What does it cost to hire all 12 bikes without lockers?",options:["£48","£16","£60"],correct:0,explanation:"12 bikes at £4 each cost 12 × £4 = £48. The group has not hired lockers."},
         english:{prompt:"Which item comes with the bike at no extra cost?",options:["A water bottle","A locker","A helmet"],correct:2,explanation:"The words “with every bike” tell you the helmet is included. A locker costs extra."}
       },
       {
         title:"Find the meeting point",documentTitle:"Walking route",colour:"#ffbb98",points:250,
-        firstLabel:"At the fountain, face",firstValue:"North",secondLabel:"Then turn",secondValue:"¼ turn right",
         noticeHeading:"Message from your guide",
         notice:"The footbridge is closed for repairs. Take the path beside the river and meet us at the café. If you get lost, wait by the fountain and call the guide.",
-        maths:{prompt:"Which direction are you facing after the turn?",options:["West","East","South"],correct:1,explanation:"Facing north, turn a quarter turn to your right. You now face east."},
         english:{prompt:"Which heading best sums up the guide’s message?",options:["A new route to the café","How to repair a bridge","A change to the café menu"],correct:0,explanation:"The guide describes a different way to reach the meeting point because the bridge is closed."}
       }
     ];
 
-    const subjects = ["maths","english"];
-    const labels = {maths:"Maths",english:"English"};
     const fields = [
-      ["title","Challenge title"],["points","Points per correct answer"],
-      ["documentTitle","Document name"],["noticeHeading","Notice heading"],
-      ["firstLabel","First label"],["firstValue","First value"],
-      ["secondLabel","Second label"],["secondValue","Second value"],["notice","Notice text"]
+      ["title","Challenge title"],["points","Points for a correct answer"],
+      ["documentTitle","Document name"],["noticeHeading","Notice heading"],["notice","Notice text"]
     ];
     const letters = ["A","B","C"];
-    const storageKey = "geo-team-bonus-v1";
+    const storageKey = "geo-team-english-v1";
     function usable(item) {
-      const text = value => typeof value === "string" && value.trim().length && value.length <= 350;
+      const text = value => typeof value === "string" && value.trim().length > 0 && value.length <= 350;
+      const q = item?.english;
       return item && fields.every(([field]) => field === "points" ?
         Number.isInteger(item.points) && item.points > 0 && item.points <= 5000 : text(item[field])) &&
-        subjects.every(s => text(item[s]?.prompt) && text(item[s].explanation) &&
-          Array.isArray(item[s].options) && item[s].options.length === 3 && item[s].options.every(text) &&
-          [0,1,2].includes(item[s].correct));
+        text(q?.prompt) && text(q.explanation) && Array.isArray(q.options) &&
+        q.options.length === 3 && q.options.every(text) && [0,1,2].includes(q.correct);
+    }
+    // Import existing English edits without changing the teacher's previous question bank.
+    // Only the notice, question and its point value need to travel with a new game.
+    function englishItem(item,i) {
+      const {prompt,options,correct,explanation} = item.english;
+      return {...Object.fromEntries(fields.map(([name]) => [name,item[name]])),
+        colour:examples[i].colour,english:{prompt,options,correct,explanation}};
     }
     let items = examples.slice();
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || localStorage.getItem("geo-bonus-preview-v1"));
-      if (Array.isArray(saved) && saved.length === examples.length && saved.every(usable)) items = saved;
-    } catch {}
+    for (const key of [storageKey,"geo-team-bonus-v1","geo-bonus-preview-v1"]) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved) && saved.length === examples.length && saved.every(usable)) {
+          items = saved.map(englishItem);
+          break;
+        }
+      } catch {}
+    }
     function node(tag, text, cls) {
       const e = document.createElement(tag);
       if (text !== undefined) e.textContent = text;
@@ -5301,17 +5622,15 @@ var qrcode = function() {
       const context=byId("editContext"),questions=byId("editSubjects");
       context.replaceChildren();questions.replaceChildren();
       for (const [name,caption] of fields) field(context,name,caption,item[name],name==="points"?"number":name==="notice"?"textarea":"text");
-      for (const s of subjects) {
-        const section=node("fieldset");
-        section.append(node("legend","Functional "+labels[s]));
-        field(section,s+"Prompt","Question",item[s].prompt);
-        const choices=node("div",undefined,"edit-options");
-        item[s].options.forEach((answer,i)=>field(choices,s+i,"Option "+letters[i],answer));
-        section.append(choices);
-        field(section,s+"Correct","Correct option",item[s].correct,"select");
-        field(section,s+"Explanation","Explanation after the reveal",item[s].explanation,"textarea");
-        questions.append(section);
-      }
+      const section=node("fieldset"), q=item.english;
+      section.append(node("legend","Entry 3 Functional Skills English"));
+      field(section,"englishPrompt","Question",q.prompt);
+      const choices=node("div",undefined,"edit-options");
+      q.options.forEach((answer,i)=>field(choices,"english"+i,"Option "+letters[i],answer));
+      section.append(choices);
+      field(section,"englishCorrect","Correct option",q.correct,"select");
+      field(section,"englishExplanation","Explanation after the reveal",q.explanation,"textarea");
+      questions.append(section);
       byId("challengeEditor").scrollTop=0;
     }
     const dialog = el("challengeEditor"), form = el("challengeForm"), select = el("editRound");
@@ -5321,10 +5640,8 @@ var qrcode = function() {
       const get = name => String(data.get(name)).trim();
       const item = {colour:examples[index].colour};
       fields.forEach(([name])=>item[name] = name==="points" ? Number(get(name)) : get(name));
-      for (const s of subjects) {
-        item[s] = {prompt:get(s+"Prompt"), options:letters.map((_,i)=>get(s+i)),
-          correct:Number(get(s+"Correct")),explanation:get(s+"Explanation")};
-      }
+      item.english = {prompt:get("englishPrompt"),options:letters.map((_,i)=>get("english"+i)),
+        correct:Number(get("englishCorrect")),explanation:get("englishExplanation")};
       draftItems[index] = item;
     }
     function edit(i) {
@@ -5351,7 +5668,7 @@ var qrcode = function() {
       items = draftItems;
       try {
         localStorage.setItem(storageKey,JSON.stringify(items));
-        say("bonusSaved","Questions saved for new team games in this browser.");
+        say("bonusSaved","English questions saved for new team games in this browser.");
       } catch {say("bonusSaved","Browser storage is off. Changes apply until you reload.");}
       dialog.close();
     };
@@ -5359,13 +5676,14 @@ var qrcode = function() {
   })();
 
   // Every answer uses its own team-only slot in the existing guesses channel.
-  // During a quiz the key is r{n}m or r{n}e. Only r{n} ever holds geographic pins.
+  // English answers use r{n}e. Only r{n} ever holds geographic pins.
   // The numeric slot 1–3 uses the room's original {lat,lng,locked} payload to
   // keep the same per-user write permission, deadline and lock enforcement.
   const BONUS_SECONDS = 60, CONFIRM_MS = 2000, BONUS_POPUP_MS = 7000;
-  const bonusSubjects = {maths:"Maths",english:"English"};
   const optionLetters = ["A","B","C"];
-  const quizKey = (round,subject) => "r"+round+(subject === "maths" ? "m" : "e");
+  const quizKey = round => "r"+round+"e";
+  // A host reopening a room made by an older build can skip an obsolete question.
+  const needsEnglish = s => s.bonus && s.bonus.stage !== "awards" && s.roundKey !== quizKey(s.round);
   const nowInRoom = () => Date.now() + clockOffset;
   const isLocation = () => state?.phase === "open" && !state.bonus;
   const choiceOf = record => record?.lng === 0 && [1,2,3].includes(record.lat) ? record.lat-1 : null;
@@ -5378,36 +5696,28 @@ var qrcode = function() {
   function orderedTeams(latest) {
     return Object.entries(latest.teams || {}).sort(([a],[b]) => a.localeCompare(b));
   }
-  function startBonus(latest,subject,now) {
+  function startBonus(latest,now) {
     const s = latest.state, item = latest.plan[s.round-1].challenge;
-    // Only send the current prompt to controllers. Marking uses the host's saved copy.
-    const prompt = item[subject];
-    const context = subject === "maths" ?
-      {firstLabel:item.firstLabel,firstValue:item.firstValue,secondLabel:item.secondLabel,secondValue:item.secondValue} :
-      {noticeHeading:item.noticeHeading,notice:item.notice};
+    // Only send the prompt and options. The host keeps the answer until the reveal.
+    const {prompt,options} = item.english;
+    const context = {noticeHeading:item.noticeHeading,notice:item.notice};
     s.phase = "open";
-    s.roundKey = quizKey(s.round,subject);
+    s.roundKey = quizKey(s.round);
     s.deadline = now + BONUS_SECONDS*1000;
-    s.bonus = {stage:"question",subject,title:item.title,documentTitle:item.documentTitle,
-      points:item.points,prompt:prompt.prompt,options:prompt.options,context};
+    s.bonus = {stage:"question",subject:"english",title:item.title,documentTitle:item.documentTitle,
+      points:item.points,prompt,options,context};
   }
   function awardBonus(latest,now) {
     const s = latest.state, item = latest.plan[s.round-1].challenge;
-    const answerFor = subject => latest.guesses?.[quizKey(s.round,subject)] || {};
-    const maths = answerFor("maths"), english = answerFor("english");
+    const q = item.english, answers = latest.guesses?.[quizKey(s.round)] || {};
     const board = {};
     orderedTeams(latest).forEach(([id,name],i) => {
-      const mathsCorrect = choiceOf(maths[id]) === item.maths.correct;
-      const englishCorrect = choiceOf(english[id]) === item.english.correct;
-      const bonusPoints = (Number(mathsCorrect)+Number(englishCorrect))*item.points;
+      const englishCorrect = choiceOf(answers[id]) === q.correct;
+      const bonusPoints = englishCorrect ? item.points : 0;
       const total = (s.board?.[id]?.total || 0) + bonusPoints;
-      board[id] = {name,colour:colours[i%colours.length],mathsCorrect,englishCorrect,bonusPoints,total};
+      board[id] = {name,colour:colours[i%colours.length],englishCorrect,bonusPoints,total};
     });
-    const feedback = {};
-    for (const [subject,label] of Object.entries(bonusSubjects)) {
-      const q = item[subject];
-      feedback[subject] = {label,answer:q.options[q.correct],explanation:q.explanation};
-    }
+    const feedback = {english:{label:"English",answer:q.options[q.correct],explanation:q.explanation}};
     // This single transaction is the only place that adds bonus points to totals.
     s.board = board;
     s.bonus = {stage:"awards",feedback,until:now+BONUS_POPUP_MS};
@@ -5421,6 +5731,10 @@ var qrcode = function() {
   }
   function stepBonus(latest,now) {
     const s = latest.state, b = s.bonus;
+    if (needsEnglish(s)) {
+      startBonus(latest,now);
+      return latest;
+    }
     if (b.stage === "question") {
       const allLocked = everyoneLocked(latest);
       if (!allLocked && now < s.deadline) return;
@@ -5429,8 +5743,7 @@ var qrcode = function() {
     } else {
       if (now < b.until) return;
       if (b.stage === "awards") openLocation(s,now);
-      else if (b.stage === "confirmation" && b.subject === "maths") startBonus(latest,"english",now);
-      else if (b.stage === "confirmation" && b.subject === "english") awardBonus(latest,now);
+      else if (b.stage === "confirmation") awardBonus(latest,now);
       else return;
     }
     return latest;
@@ -5446,7 +5759,8 @@ var qrcode = function() {
     const b = state?.bonus;
     if (!host || !b || !connected || movingBonus) {clearBonusWake();return;}
     const now = nowInRoom();
-    const due = b.stage === "question" ? (everyoneLocked(fullRoom) ? now : state.deadline) : b.until;
+    const due = needsEnglish(state) ? now :
+      b.stage === "question" ? (everyoneLocked(fullRoom) ? now : state.deadline) : b.until;
     const next = Math.max(due,retryBonusAt);
     if (next > now) {
       if (bonusWakeAt !== next) {
@@ -5521,7 +5835,7 @@ var qrcode = function() {
       button.disabled = disabled || saving;
     });
     el("bonusLock").disabled = disabled || choice === null;
-    const buttonText = locking ? "Locking in…" : locked ? "Locked in ✓" : "Lock in "+bonusSubjects[state.bonus.subject];
+    const buttonText = locking ? "Locking in…" : locked ? "Locked in ✓" : "Lock in English";
     const message = !connected ? "Reconnecting… Only saved answers count." :
       !ready ? "Getting your answer…" : locking ? "Sending your answer…" :
       locked ? "Answer locked in. Waiting for the other teams." :
@@ -5537,24 +5851,13 @@ var qrcode = function() {
     return node;
   }
   function drawQuestion(b) {
-    const maths = b.subject === "maths", c = b.context;
-    el("bonusPlay").style.setProperty("--ticket",maths ? "#88ebd4" : "#a7d9ff");
-    say("bonusStep","Entry 3 · Bonus question "+(maths ? "1" : "2")+" of 2");
+    say("bonusStep","Entry 3 · Bonus question");
     say("bonusTitle",b.title); say("bonusDocument",b.documentTitle);
-    say("bonusTicketNo","GEO / 0"+state.round+" / "+(maths?"M":"E"));
+    say("bonusTicketNo","GEO / "+String(state.round).padStart(2,"0")+" / E");
     say("bonusWorth","+"+b.points.toLocaleString()+" pts");
-    say("bonusSubject","Functional "+bonusSubjects[b.subject]);
+    say("bonusSubject","Functional Skills English");
     say("bonusPrompt",b.prompt);
-    show("bonusFigures",maths);show("bonusNotice",!maths);
-    if (maths) {
-      const facts = [["firstLabel","firstValue"],["secondLabel","secondValue"]].map(([key,value]) => {
-        const row = quizNode("div");
-        row.append(quizNode("dt",c[key]),quizNode("dd",c[value]));return row;
-      });
-      el("bonusFigures").replaceChildren(...facts);
-    } else {
-      say("bonusNoticeTitle",c.noticeHeading); say("bonusText",c.notice);
-    }
+    say("bonusNoticeTitle",b.context.noticeHeading); say("bonusText",b.context.notice);
     const key = state.roundKey;
     el("bonusChoices").replaceChildren(...b.options.map((answer,i) => {
       const item = quizNode(host ? "div" : "button");
@@ -5591,18 +5894,16 @@ var qrcode = function() {
       li.style.setProperty("--ribbon",row.colour);
       li.classList.toggle("mine",!host && id===user.uid);
       li.classList.toggle("no-bonus",!row.bonusPoints);
-      const earned = Object.keys(bonusSubjects).filter(s=>row[s+"Correct"]).map(s=>bonusSubjects[s]);
+      const earned = row.englishCorrect ? "Correct answer" : "No bonus this time";
       const value = quizNode("strong","+0");
       value.setAttribute("aria-label",row.bonusPoints.toLocaleString()+" bonus points");
-      li.append(quizNode("b",row.name),quizNode("span",earned.join(" + ") || "No bonus this time"),value);
+      li.append(quizNode("b",row.name),quizNode("span",earned),value);
       counters.push({value,points:row.bonusPoints});
       return li;
     }));
-    el("bonusFeedback").replaceChildren(...Object.keys(bonusSubjects).map(s => {
-      const item = b.feedback[s], p = quizNode("p");
-      p.append(quizNode("b",item.label+" · "+item.answer),quizNode("span",item.explanation));
-      return p;
-    }));
+    const item = b.feedback.english, feedback = quizNode("p");
+    feedback.append(quizNode("b",item.label+" · "+item.answer),quizNode("span",item.explanation));
+    el("bonusFeedback").replaceChildren(feedback);
     const paint = t => {
       for (const counter of counters) counter.value.textContent = "+"+Math.round(counter.points*t).toLocaleString();
     };
@@ -5653,7 +5954,7 @@ var qrcode = function() {
         el("bonusConfirmed").classList.toggle("expired",!complete);
         el("bonusSymbol").setAttribute("d",complete ? "M13 32l12 12 26-26" : "M32 12v20l13 8M32 5a27 27 0 1 1 0 54a27 27 0 1 1 0-54");
         say("bonusConfirmedTitle",complete ? "All teams locked in!" : "Time’s up!");
-        say("bonusThen",b.subject === "maths" ? "Next up · Functional English" : "Next up · Bonus points");
+        say("bonusThen","Next up · Bonus points");
         if (host && complete) playTeamSubmissionSound(state.roundKey,true);
       } else if (awards) drawAwards(b);
       else drawQuestion(b);
@@ -5696,7 +5997,7 @@ var qrcode = function() {
     document.documentElement.dataset.entry = host ? "host" : "join";
     document.body.classList.add("team-mode"); show("teamView",true);
     arrangeGameSurfaces();
-    show("joinFields",!host); show("difficultyField",host); show("bonusPlanInfo",host);
+    show("joinFields",!host); show("difficultyField",host); show("bonusPlanInfo",host); show("scenePreference",host);
     setBackgroundMusic("");
     el("leaveTeam").before(soundControls);
     teamSeconds.disabled = !host;
@@ -5751,6 +6052,7 @@ var qrcode = function() {
     state = null; clearQuiz(); show("teamPlay",false); show("teamLobby",false);
     setBackgroundMusic("");
     el("teamView").classList.remove("host-round");
+    syncSceneSize();
     updateRoundCountdown("teamCountdown", 0, DEFAULT_ROUND_SECONDS, { active: false, visible: false, sound: host });
     countdownRoundKey = undefined;
     closeRoundResults(false);
@@ -5864,11 +6166,49 @@ var qrcode = function() {
       if (!sending && pinKey === state?.roundKey && isLocation()) { saved = draft = snap.val(); paintOwnPin(); refreshControls(); }
     },failure);
   }
-  function list(id,lines) {
-    el(id).replaceChildren(...lines.map(line => {
-      const li = document.createElement("li"); li.textContent = line; return li;
-    }));
+  // The start control is outside the scroll area. Keep the teacher's place
+  // in the list by appending late arrivals instead of rebuilding every row.
+  const roster = el("roster");
+  const rosterRows = new Map();
+  function syncRosterControls() {
+    if (!host || state?.phase !== "lobby") return;
+    const limit = roster.scrollHeight - roster.clientHeight;
+    show("rosterControls",limit > 1);
+    el("rosterUp").disabled = roster.scrollTop <= 1;
+    el("rosterDown").disabled = roster.scrollTop >= limit - 1;
   }
+  function updateRoster(teams) {
+    for (const [id,row] of rosterRows) {
+      if (!Object.prototype.hasOwnProperty.call(teams,id)) {
+        row.remove();
+        rosterRows.delete(id);
+      }
+    }
+    for (const [id,name] of Object.entries(teams)) {
+      let row = rosterRows.get(id);
+      if (!row) {
+        row = document.createElement("li");
+        rosterRows.set(id,row);
+        roster.append(row);
+      }
+      if (row.textContent !== name) row.textContent = name;
+    }
+    const count = rosterRows.size;
+    const summary = count + (count === 1 ? " team joined" : " teams joined");
+    if (el("lobbyNote").textContent !== summary) say("lobbyNote",summary);
+    show("rosterEmpty",count === 0);
+    show("roster",count > 0);
+    syncRosterControls();
+  }
+  function scrollTeams(direction) {
+    roster.scrollBy({top:direction * Math.max(44,Math.floor(roster.clientHeight * .8)),behavior:"auto"});
+    syncRosterControls();
+  }
+  el("rosterUp").onclick = () => scrollTeams(-1);
+  el("rosterDown").onclick = () => scrollTeams(1);
+  roster.addEventListener("scroll",syncRosterControls,{passive:true});
+  if ("ResizeObserver" in window) new ResizeObserver(syncRosterControls).observe(roster);
+  window.addEventListener("resize",syncRosterControls);
   function rankings(board) {return Object.values(board || {}).sort((a,b) => b.total-a.total || a.name.localeCompare(b.name));}
   function leaderboardStandings(board,previous = false) {
     const rows = Object.entries(board || {}).map(([id,row]) => ({
@@ -6020,6 +6360,7 @@ var qrcode = function() {
     resetLeaderboard();
     show("teamCardsPanel",false);
     el("teamScores").replaceChildren();
+    el("sceneScores").replaceChildren();
     say("teamCardsAnnouncement", "");
     teamCardNodes.clear();
     teamCardSnapshot = "";
@@ -6254,6 +6595,7 @@ var qrcode = function() {
     const snapshot = JSON.stringify([state.phase,state.roundKey,standingsRun?.stage,rows]);
     if (snapshot === teamCardSnapshot) {queueLeaderboardMotion();return;}
     teamCardSnapshot = snapshot;
+    syncSceneScores(rows);
     show("teamCardsPanel", rows.length > 0);
     say("teamCardsHeading",awards ? "Team totals" : play ? "Team status" : finished ? "Final standings" : "Leaderboard");
     const summary = awards ? "Bonus points added" : play ? rows.filter(row=>row.locked).length+" of "+rows.length+" teams locked in" :
@@ -6489,6 +6831,67 @@ var qrcode = function() {
     if (event.matches) finishRoundResults(activeRoundResults);
   });
 
+  // A display preference is local to the host. Changing it must not write to
+  // the room or recreate the panorama, the location clock or any team's pin.
+  const largeScene = el("largeScene");
+  try {largeScene.checked = localStorage.getItem("geoLargeScene") !== "false";} catch {}
+  function syncSceneSize() {
+    const locationActive = host && isLocation();
+    const large = !!locationActive && largeScene.checked;
+    const container = el("teamView");
+    const changed = large !== container.classList.contains("score-view");
+    container.classList.toggle("score-view",large);
+    show("toggleSceneSize",!!locationActive);
+    const label = large ? "Standard view" : "Expand with scores";
+    if (el("sceneSizeLabel").textContent !== label) {
+      say("sceneSizeLabel",label);
+      el("sceneSizeIcon").setAttribute("d",large ?
+        "M9 3v6H3m12-6v6h6M3 15h6v6m12-6h-6v6" :
+        "M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6");
+    }
+    if (changed) requestAnimationFrame(resizeGameSurfaces);
+  }
+  function saveSceneSize() {
+    try {localStorage.setItem("geoLargeScene",String(largeScene.checked));} catch {}
+    syncSceneSize();
+  }
+  largeScene.onchange = saveSceneSize;
+  el("toggleSceneSize").onclick = () => {
+    if (!host || !isLocation()) return;
+    largeScene.checked = !largeScene.checked;
+    saveSceneSize();
+  };
+
+  // Reuse the team-card model, including bonuses, colours, timeouts and lock-ins.
+  // Keep this list populated in standard view for an instant local layout change.
+  function syncSceneScores(rows) {
+    const list = el("sceneScores");
+    if (!host || !isLocation()) {list.replaceChildren();return;}
+    const top = list.scrollTop;
+    list.replaceChildren(...rows.map(row => {
+      const item = document.createElement("li");
+      item.style.setProperty("--stripe",row.colour);
+      item.style.setProperty("--stripe-tint",row.colour+"24");
+      item.classList.toggle("is-locked",row.locked);
+      item.classList.toggle("expired",!row.locked && !remaining());
+      const name = document.createElement("span");
+      name.className = "scene-name";
+      name.textContent = name.title = row.name;
+      const status = document.createElement("span");
+      status.className = "scene-state";
+      status.textContent = row.status;
+      const points = document.createElement("strong");
+      points.className = "scene-points";
+      const unit = document.createElement("small");
+      unit.textContent = "pts";
+      points.append(row.total.toLocaleString(),unit);
+      points.setAttribute("aria-label",row.total.toLocaleString()+" points");
+      item.append(name,status,points);
+      return item;
+    }));
+    list.scrollTop = top;
+  }
+
   function showHostMap(visible) {
     el("teamGrid").classList.toggle("map-selected", visible);
     say("toggleHostView",visible ? "Show panorama" : "Show map");
@@ -6507,7 +6910,12 @@ var qrcode = function() {
       showHostMap(state.phase === "reveal");
       show("toggleHostView",roundVisible && !quiz);
     }
+    if (state.phase === "lobby" && teamView.dataset.phase !== "lobby") {
+      document.body.scrollTop = 0;
+      window.scrollTo(0,0);
+    }
     teamView.dataset.phase = state.phase;
+    syncSceneSize();
     if (wasQuiz && !quiz) {
       clearQuiz(); error("");
       document.body.scrollTop = 0;
@@ -6521,10 +6929,11 @@ var qrcode = function() {
     show("teamLobby",lobby); show("teamPlay",!lobby); show("hostInvite",host);
     if (lobby) {
       const seconds = roomDuration(state);
-      say("lobbySettings",state.difficulty+" · "+state.count+" rounds · "+seconds+(seconds === 1 ? " second" : " seconds")+" per location · Maths and English · 60 seconds each");
-      const names = Object.values(fullRoom?.teams || {});
-      say("lobbyNote",host ? names.length+" teams joined" : myName+" · Waiting for the tutor to start.");
-      list("roster",names); show("beginRounds",host); refreshControls(); return;
+      say("lobbySettings",state.difficulty+" · "+state.count+" rounds · "+seconds+(seconds === 1 ? " second" : " seconds")+" per location · English bonus · 60 seconds");
+      show("beginRounds",host);
+      if (host) updateRoster(fullRoom?.teams || {});
+      else say("lobbyNote",myName+" · Waiting for the tutor to start.");
+      refreshControls(); return;
     }
     const play = state.phase === "open";
     const finished = state.phase === "finished";
@@ -6580,7 +6989,8 @@ var qrcode = function() {
     const play = isLocation();
     const quiz = state.bonus;
     const allBonusLocked = !!(host && quiz?.stage === "question" && everyoneLocked(fullRoom));
-    const timing = play || (quiz?.stage === "question" && !allBonusLocked);
+    const waiting = !!needsEnglish(state);
+    const timing = play || (!waiting && quiz?.stage === "question" && !allBonusLocked);
     const secondsRemaining = remainingSeconds();
     const sec = Math.ceil(secondsRemaining);
     el("teamCountdown").querySelector(".countdown-label").textContent = quiz ? "Bonus countdown" : "Round countdown";
@@ -6596,7 +7006,15 @@ var qrcode = function() {
     el("advanceTeams").disabled = busy || !connected;
     el("lockPin").disabled = sending || !draft || saved?.locked || !sec || !connected;
     renderTeamCards();
-    if (quiz) {presentBonus(allBonusLocked);scheduleBonus();return;}
+    if (quiz) {
+      show("bonusWaiting",waiting);
+      if (waiting) {
+        show("bonusQuestion",false);show("bonusConfirmed",false);show("bonusPopup",false);
+        el("bonusPlay").setAttribute("aria-labelledby","bonusWaiting");
+      } else presentBonus(allBonusLocked);
+      scheduleBonus();
+      return;
+    }
     if (!play) return;
     const ids = Object.keys(fullRoom?.teams || {});
     const allLocked = ids.length && ids.every(id => fullRoom.guesses?.[state.roundKey]?.[id]?.locked);
@@ -6624,7 +7042,7 @@ var qrcode = function() {
         const location = latest.plan[s.round-1];
         // Rooms created before this update have no question bank yet.
         if (!location.challenge) location.challenge = bonusRounds(s.round);
-        startBonus(latest,"maths",nowInRoom());
+        startBonus(latest,nowInRoom());
       } else {
         if (s.phase !== "open") return;
         const guesses = latest.guesses?.[s.roundKey] || {};
